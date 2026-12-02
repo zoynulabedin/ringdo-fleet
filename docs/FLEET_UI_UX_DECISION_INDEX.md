@@ -32,8 +32,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | FLEET-05 | Driver & Rider Management | Accepted |
 | FLEET-06 | Live Fleet Map & GPS Tracking | Accepted |
 | FLEET-07 | Booking & Dispatch Management | Accepted |
-| FLEET-08 | Scheduling & Shift Management | Next |
-| FLEET-09 | Ride Sharing Fleet Operations | Pending |
+| FLEET-08 | Scheduling & Shift Management | Accepted |
+| FLEET-09 | Ride Sharing Fleet Operations | Next |
 | FLEET-10 | Delivery Fleet Operations | Pending |
 | FLEET-11 | Cargo & Logistics Operations | Pending |
 | FLEET-12 | House Shifting & Moving Crew | Pending |
@@ -153,3 +153,20 @@ Reconcile RS-R04-O09, RS-R04-R01–R18, LM-RS-01–10, CG-R03-J01–J12, CN-02-F
 | FLEET-07-10 | Fleet-scoped authorization, API, concurrency, financial and independent verification; reuse shared Dispatch Core with category adapters, not a duplicate engine. |
 
 Reconcile CG-R03-E03–E05, G01–G11, H and I, Delivery Partners Topic03, existing Ride/Delivery/Cargo policies and FLEET-01–06 without duplicate independent counting. Preserve strict Buyer Radar separate from dispatch search, P0 single incompatible active job limits, future multi-order batching OFF, category-specific TTL/ranking/retry and consent policies, exact originating Branch BASE atomic hold where applicable, Shop/Food zero goods commission, independent Rider no product COD, exact lawful beneficiary and single applicable commission; do not substitute Home Services escrow for courier funding. No new fee, numeric, role or dispatch policy. Fleet operational membership remains blocked in reviewed foundation pending KYB, labour and payout gates; complete Fleet booking queue, exact pair assignment, shared capacity and atomic executable enforcement unverified. Preserve all historical decisions/inventories, 36 OPEN master work packages, independent human verification, AI First, No Duplicate Discussion, No Feature Compromise and legal, insurance, PSP, financial, privacy, security, API, QA and market release gates. Demo queue, recommendations, ETA, amounts and local assignment state are illustrative only, not production eligibility or transactional evidence. No new independent Mobile/Backend decisions, gaps, WPs or visual-only acceptances. Public repository record limited to product scope. Fleet discussion 7/24 accepted; next FLEET-08 Scheduling & Shift Management. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
+
+## FLEET-08 — Accepted Scheduling & Shift Management (2026-12-02)
+
+| Reference | Accepted Fleet adaptation |
+|---|---|
+| FLEET-08-01 | Unified authorized Fleet resource calendar, one shared canonical capacity authority across eligible categories. |
+| FLEET-08-02 | Separate Driver and Vehicle schedule views and resource-specific reservation windows; independently check actual resources including named crew and exclusive equipment where applicable. |
+| FLEET-08-03 | Regular, rotating, temporary and overnight shift planning with lawful worker consent and timezone-aware dates; recurring templates never guarantee eligibility. |
+| FLEET-08-04 | Category-specific scheduled booking and reservation presentation, distinguish requests/offers from confirmed commitments, protect confirmed obligations and pre-dispatch revalidation. |
+| FLEET-08-05 | Validate time and location feasibility, preparation, travel, uncertainty, recovery and lawful rest; no incompatible commitments or unsafe override. |
+| FLEET-08-06 | Integrate leave, breaks, unavailability and maintenance; affected resource restrictions must not erase existing obligations or unnecessarily block unrelated resources. |
+| FLEET-08-07 | Separate planned shift, authorized attendance, actual driving/duty/work intervals, rest, overtime and payable compensation; GPS alone cannot determine attendance or payroll. |
+| FLEET-08-08 | Overrun alerts, consented rescheduling, eligible replacement and safe recovery; preserve confirmed quotes, active custody, existing compensation and customer rights. |
+| FLEET-08-09 | AI advisory scheduling, workload and utilization insights; no autonomous displacement, rest reduction or unauthorized overtime. |
+| FLEET-08-10 | Shared capacity, scoped privacy, API/concurrency and independent verification; cross-Fleet visibility limited to authorized availability, no competing job details. |
+
+Reconcile CG-R03-D01–D10, E06–E07, G01–G11, existing category scheduling and FLEET-01–07 without duplicate independent counting. Preserve existing Cargo-specific horizons/reminders and all other category-specific policies; no new numerical labour, shift, buffer, overtime or rest defaults. Reviewed Home/appointment person-calendar and acceptance capacity foundations do not establish complete Fleet person/vehicle/equipment capacity. Do not relax existing conservative Home instant/scheduled restrictions before independent atomic capacity and booking-scoped tracking isolation verification. Preserve strict shared capacity, explicit worker consent, independent human verification, confirmed obligations, lawful rest, privacy, controlled recovery, all historical inventories and 36 OPEN master work packages; legal, labour, payout, KYB, insurance, PSP, financial, security, API, QA and market release gates open. AI First, No Duplicate Discussion, No Feature Compromise. Illustrative calendars and overlap/time-budget simulations do not prove actual eligibility, attendance, compensation or executable capacity. No new independent Mobile/Backend decisions, gaps, WPs or visual-only acceptances. Public repository record limited to product scope. Fleet discussion 8/24 accepted; next FLEET-09 Ride Sharing Fleet Operations. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
