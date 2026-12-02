@@ -38,8 +38,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | FLEET-11 | Cargo & Logistics Operations | Accepted |
 | FLEET-12 | House Shifting & Moving Crew | Accepted |
 | FLEET-13 | Maintenance & Asset Management | Accepted (qualified) |
-| FLEET-14 | Fuel & Operating Expense Management | Next (integration review) |
-| FLEET-15 | Revenue, Commission & Settlement | Pending |
+| FLEET-14 | Fuel & Operating Expense Management | Reconciled by Prior Acceptance |
+| FLEET-15 | Revenue, Commission & Settlement | Next (integration review) |
 | FLEET-16 | Driver Salary, Payroll & Incentives | Pending |
 | FLEET-17 | Accounting & Profitability | Pending |
 | FLEET-18 | Insurance, Compliance & Safety | Pending |
@@ -279,3 +279,7 @@ Historical sections are retained without deletion or renumbering. Supersede unsu
 | FLEET-13-10 | Existing scoped authorization, API and independent release verification (E08, E10). |
 
 Reconcile RDO-20261105-22, CG-R03-E08/G, RS-R04-O04–O06/O11–O12 and FLEET-01–12. No new independent business decisions, gap IDs, work packages or visual-only acceptances. No new numerical maintenance, depreciation, safety or accounting defaults. Current Fleet registration and invitation foundation does not establish operational activation, maintenance API or permission to inspect unrelated Rider documents. Preserve independent human verification, strict shared capacity, existing category/financial/beneficiary/custody rules and legal, labour, KYB, payout, insurance, PSP, security, privacy, API, QA and market gates. Synthetic previews are not actual records or runtime evidence. Public record product-level only. 13/24 topics accepted (qualified); next FLEET-14 existing Fuel & Operating Expense integration review. Markdown only; no application code, database, configuration, dependencies, tests or deployment.
+
+## FLEET-14 — Accepted closure: Reconciled by Prior Acceptance (2026-12-02)
+
+Existing Fuel & Operating Expense integration scope only. Reconcile RS-R04-N01–N16, O01–O15, CG-R02-A01–A10/B, Cargo Pricing Master, CG-R03-E08/E10 and qualified FLEET-13. Preserve private vehicle fuel/energy, maintenance, repair, tyres, payroll, insurance, permits, financing and cleaning records; secure receipt evidence and AI-assisted entry are not independent verification. Distinguish operating costs, genuine verified pass-through, actual payer/reimbursement, economic depreciation, financing principal and interest; no duplicate collection, settlement or cost allocation. Individual expense changes do not change authoritative customer tariff. No new numeric assumptions or accounting rules. Merchant receipt and fixed-asset foundations are domain-scoped, not Fleet authorization; Fleet expense, receipt, fuel/energy and reimbursement integration remain unverified. Targeted search is not proof of absence or runtime readiness. Exclude unsupported fuel cards, station marketplace, tank IoT, bulk procurement, supplier inventory, dedicated fuel theft detection, standalone reimbursement and duplicate accounting engines unless prior canonical approval is established. Existing AI advisory scope only; no autonomous approvals or penalties. Synthetic responsive expense previews are not production evidence. Preserve Backend-Driven Dashboard Design Policy, all historical decisions, 36 OPEN master work packages and all legal, labour, KYB, insurance, PSP, payout, financial, privacy, security, API, QA and market gates. Zero new independent decisions, features, gap IDs, work packages or visual-only acceptances. Public record product-level only. 14/24 topics closed; next FLEET-15 Revenue, Commission & Settlement integration review. Markdown only; no code, database, configuration, dependencies, tests or deployment.
