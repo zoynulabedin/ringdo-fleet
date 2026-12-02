@@ -28,8 +28,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | FLEET-01 | Global Fleet Architecture & UX | Accepted |
 | FLEET-02 | Dashboard Design System & Navigation | Accepted |
 | FLEET-03 | Fleet Registration, KYB & Onboarding | Accepted |
-| FLEET-04 | Vehicle Management | Next |
-| FLEET-05 | Driver & Rider Management | Pending |
+| FLEET-04 | Vehicle Management | Accepted |
+| FLEET-05 | Driver & Rider Management | Next |
 | FLEET-06 | Live Fleet Map & GPS Tracking | Pending |
 | FLEET-07 | Booking & Dispatch Management | Pending |
 | FLEET-08 | Scheduling & Shift Management | Pending |
@@ -85,3 +85,20 @@ Reconcile FLEET-01, shared Mobile design/localization and Web design principles 
 | FLEET-03-10 | Reconcile existing Backend contracts and independently verify complete onboarding, evidence, authorization and activation lifecycle before release. |
 
 Reuses RDO-20261105-11, CG-R03-E01–E11, prior canonical identity and onboarding requirements, FLEET-01 and FLEET-02. No duplicate independent decisions, gap IDs, work packages or visual-only acceptances. All historical requirements, 36 OPEN master work packages and pending legal, labour, insurance, PSP, security, API and QA gates preserved. The reviewed registration and membership foundation does not establish operational activation or complete KYB. A historical MOB-IR-03-G companion path was not resolved; full reconciliation remains pending. Illustrative document lists, progress states and UI controls are not actual legal checklists, evidence uploads, account approvals or live activation. No new numeric, financial, document or permission policy. Public repository record intentionally limited to product-level scope. Fleet discussion 3/24 accepted; next FLEET-04 Vehicle Management. No application code, database, configuration, dependencies, tests or deployment changes.
+
+## FLEET-04 — Accepted Vehicle Management (2026-12-02)
+
+| Reference | Accepted Fleet adaptation |
+|---|---|
+| FLEET-04-01 | Canonical Fleet-scoped vehicle inventory; no duplicate vehicle authority. |
+| FLEET-04-02 | Dynamic country/class/model presentation, independent legal and category eligibility; no hardcoded universal class master. |
+| FLEET-04-03 | Adaptive vehicle registration and applicable evidence forms; data minimization and independent human verification. |
+| FLEET-04-04 | Distinguish registered owner, contracting business, actual driver and lawful ownership/lease/right-to-use evidence. |
+| FLEET-04-05 | Multiple authorized driver relationships, nonconflicting shifts and strict shared actual capacity; revalidate exact pair before assignment. |
+| FLEET-04-06 | Separate verification, operational availability, assignment, maintenance, GPS freshness and category eligibility states. |
+| FLEET-04-07 | Scoped vehicle profile, applicable documents and audit/activity history; private asset and finance records remain permission-protected. |
+| FLEET-04-08 | Controlled retirement, transfer and right-to-use termination; block ineligible new work, preserve active passenger/cargo safety recovery, obligations and required historical records. |
+| FLEET-04-09 | AI-assisted OCR, duplicate/mismatch signals and vehicle/maintenance insights, never autonomous approval or override of legal limits. |
+| FLEET-04-10 | Fleet-scoped API and authorization reconciliation with independent implementation verification. |
+
+Reconcile RDO-20261105-11, RDO-20261105-22, CG-R03-E01–E11 and existing Ride, Delivery, Cargo and shared eligibility policies without duplicate independent counts. Prior targeted Backend review of rider vehicle and class eligibility foundations does not establish full Fleet inventory, canonical multi-driver association, transfers, maintenance or cross-Fleet capacity enforcement. Preserve FLEET-01–03, human verification, labour/payout gates, privacy, legal, insurance, PSP, financial, security, API, QA and country release gates, all historical inventories and 36 OPEN master work packages. No new numerical capacity, shift, fee, document or permission defaults; sample profiles and layouts illustrative only, no additional visual-only acceptance. Public repository record limited to product scope. Fleet discussion 4/24 accepted; next FLEET-05 Driver & Rider Management. Markdown only; no code, database, configuration, dependencies, manual tests or deployment.
