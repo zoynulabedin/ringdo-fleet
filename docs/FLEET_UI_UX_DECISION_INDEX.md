@@ -29,8 +29,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | FLEET-02 | Dashboard Design System & Navigation | Accepted |
 | FLEET-03 | Fleet Registration, KYB & Onboarding | Accepted |
 | FLEET-04 | Vehicle Management | Accepted |
-| FLEET-05 | Driver & Rider Management | Next |
-| FLEET-06 | Live Fleet Map & GPS Tracking | Pending |
+| FLEET-05 | Driver & Rider Management | Accepted |
+| FLEET-06 | Live Fleet Map & GPS Tracking | Next |
 | FLEET-07 | Booking & Dispatch Management | Pending |
 | FLEET-08 | Scheduling & Shift Management | Pending |
 | FLEET-09 | Ride Sharing Fleet Operations | Pending |
@@ -102,3 +102,20 @@ Reuses RDO-20261105-11, CG-R03-E01–E11, prior canonical identity and onboardin
 | FLEET-04-10 | Fleet-scoped API and authorization reconciliation with independent implementation verification. |
 
 Reconcile RDO-20261105-11, RDO-20261105-22, CG-R03-E01–E11 and existing Ride, Delivery, Cargo and shared eligibility policies without duplicate independent counts. Prior targeted Backend review of rider vehicle and class eligibility foundations does not establish full Fleet inventory, canonical multi-driver association, transfers, maintenance or cross-Fleet capacity enforcement. Preserve FLEET-01–03, human verification, labour/payout gates, privacy, legal, insurance, PSP, financial, security, API, QA and country release gates, all historical inventories and 36 OPEN master work packages. No new numerical capacity, shift, fee, document or permission defaults; sample profiles and layouts illustrative only, no additional visual-only acceptance. Public repository record limited to product scope. Fleet discussion 4/24 accepted; next FLEET-05 Driver & Rider Management. Markdown only; no code, database, configuration, dependencies, manual tests or deployment.
+
+## FLEET-05 — Accepted Driver & Rider Management (2026-12-02)
+
+| Reference | Accepted Fleet adaptation |
+|---|---|
+| FLEET-05-01 | Canonical Driver and Rider directory; one identity, Fleet-scoped memberships and no duplicate accounts. |
+| FLEET-05-02 | Authorized invitation and informed explicit worker consent; no account enumeration or unauthorized account creation. |
+| FLEET-05-03 | Separate invitation, acceptance, membership, individual verification and operational eligibility; preserve Fleet KYB, labour and payout gates. |
+| FLEET-05-04 | Capability-scoped profile and verification summaries; raw identity evidence requires independent access authority. |
+| FLEET-05-05 | Lawful multiple scoped memberships and one strict shared capacity authority; no incompatible simultaneous assignments or disclosure of unrelated work. |
+| FLEET-05-06 | Private lawful workforce agreement interface, effective terms, consent and scoped compensation records; no new mandatory agreement model. |
+| FLEET-05-07 | Authorized vehicle relationship presentation; independently revalidate actual driver–vehicle pair and applicable category eligibility. |
+| FLEET-05-08 | Controlled offboarding, revoke future company authority while preserving canonical identity, unrelated memberships, lawful earned compensation, active custody and safe replacement/recovery. |
+| FLEET-05-09 | AI-assisted workforce insights, renewal and eligibility explanations; no autonomous adverse decisions, unsafe assignments or unauthorized disclosure. |
+| FLEET-05-10 | Fleet-scoped privacy, API and authorization verification; task-scoped location only, no routine off-duty personal tracking. |
+
+Reconcile RDO-20261105-11, RDO-20261105-22, CG-R03-E01–E11, RS-R04-O and existing shared identity, Rider, Delivery, Ride and Cargo policies without duplicate independent counting. Preserve FLEET-01–04, all historical decisions and inventories, 36 OPEN master work packages, AI First, No Duplicate Discussion and No Feature Compromise. Independent human verification, legal, labour, payout, insurance, PSP, financial, privacy, security, API, QA and country activation gates remain open. Reviewed membership foundation and inactive Fleet acceptance do not establish active operational membership, full delegated permissions, workforce agreements, payroll or cross-Fleet capacity enforcement. Preserve independent Rider no product COD, exact originating Branch BASE and all category-specific financial and dispatch invariants. Example profiles, agreements, active statuses and UI are illustrative only; no new independent Mobile/Backend decision, gap, WP or visual-only acceptance. Public repository record limited to product-level scope. Fleet discussion 5/24 accepted; next FLEET-06 Live Fleet Map & GPS Tracking. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
