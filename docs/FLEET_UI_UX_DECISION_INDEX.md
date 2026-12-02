@@ -33,8 +33,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | FLEET-06 | Live Fleet Map & GPS Tracking | Accepted |
 | FLEET-07 | Booking & Dispatch Management | Accepted |
 | FLEET-08 | Scheduling & Shift Management | Accepted |
-| FLEET-09 | Ride Sharing Fleet Operations | Next |
-| FLEET-10 | Delivery Fleet Operations | Pending |
+| FLEET-09 | Ride Sharing Fleet Operations | Accepted |
+| FLEET-10 | Delivery Fleet Operations | Next |
 | FLEET-11 | Cargo & Logistics Operations | Pending |
 | FLEET-12 | House Shifting & Moving Crew | Pending |
 | FLEET-13 | Maintenance & Asset Management | Pending |
@@ -170,3 +170,20 @@ Reconcile CG-R03-E03–E05, G01–G11, H and I, Delivery Partners Topic03, exist
 | FLEET-08-10 | Shared capacity, scoped privacy, API/concurrency and independent verification; cross-Fleet visibility limited to authorized availability, no competing job details. |
 
 Reconcile CG-R03-D01–D10, E06–E07, G01–G11, existing category scheduling and FLEET-01–07 without duplicate independent counting. Preserve existing Cargo-specific horizons/reminders and all other category-specific policies; no new numerical labour, shift, buffer, overtime or rest defaults. Reviewed Home/appointment person-calendar and acceptance capacity foundations do not establish complete Fleet person/vehicle/equipment capacity. Do not relax existing conservative Home instant/scheduled restrictions before independent atomic capacity and booking-scoped tracking isolation verification. Preserve strict shared capacity, explicit worker consent, independent human verification, confirmed obligations, lawful rest, privacy, controlled recovery, all historical inventories and 36 OPEN master work packages; legal, labour, payout, KYB, insurance, PSP, financial, security, API, QA and market release gates open. AI First, No Duplicate Discussion, No Feature Compromise. Illustrative calendars and overlap/time-budget simulations do not prove actual eligibility, attendance, compensation or executable capacity. No new independent Mobile/Backend decisions, gaps, WPs or visual-only acceptances. Public repository record limited to product scope. Fleet discussion 8/24 accepted; next FLEET-09 Ride Sharing Fleet Operations. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
+
+## FLEET-09 — Accepted Ride Sharing Fleet Operations (2026-12-02)
+
+| Reference | Accepted Fleet adaptation |
+|---|---|
+| FLEET-09-01 | Authorized Ride Sharing Fleet workspace, scoped to lawful contracting business and effective capabilities. |
+| FLEET-09-02 | Country-specific eligible vehicle classes; preserve RS-R04-F correction, no new Premium membership gate. |
+| FLEET-09-03 | Scoped ride booking and trip lifecycle, applicable instant/scheduled/hourly modes and verified milestones. |
+| FLEET-09-04 | Shared Dispatch Core, strict Buyer Radar, actual driver–vehicle eligibility, worker consent and atomic shared capacity. |
+| FLEET-09-05 | Backend-authoritative fare components and quote/final snapshots, Ringdo-only pricing, no separate customer platform fee. |
+| FLEET-09-06 | Single applicable dynamic commission, CL01–CL16 lawful collection/custody/remittance/reconciliation, verified settlement; preserve approved independent prepaid and eligible Fleet postpaid model, no blanket Driver lock based on Fleet debt. |
+| FLEET-09-07 | Separate authorized Fleet revenue, private Driver compensation, genuine pass-through and actual beneficiaries; earned versus verified paid states. |
+| FLEET-09-08 | Vehicle-wise economic profitability and break-even presentation, actual expenses, depreciation without double allocation, separate profit/cash flow; no profit guarantee. |
+| FLEET-09-09 | AI advisory utilization, cost, workload and fare-review insights, no autonomous tariff change, unsafe work or compensation deduction. |
+| FLEET-09-10 | Fleet-scoped API, finance, authorization and independent release verification; no duplicate fare, ledger, dispatch or accounting authority. |
+
+Reconcile RS-R04-O01–O15, RS-R04-F correction, LM-RS, CL01–CL16, existing Ride Sharing and FLEET-01–08 without duplicate independent counting. Preserve strict Buyer Radar, existing category eligibility, single dynamic commission, no separate customer platform fee, zero commission on verified genuine pass-through toll/parking/ferry, lawful beneficiary, verified settlement and Bangladesh verified overdue BDT200 Driver lock policy with its existing scope and recovery protections. No new numerical tariff, commission, fuel, credit or labour defaults. All synthetic fare/commission illustrations are independent examples, not authoritative quotes or settlement; differing illustrative values must not be reconciled as actual transactions. Profit simulator assumptions are not operational rates or guaranteed profit. Reviewed Fleet registration/invitation foundation does not establish Ride Fleet activation, full fare/ledger, payroll, vehicle accounting or postpaid integration. Preserve all historical decisions/inventories, 36 OPEN master work packages, independent human verification, AI First, No Duplicate Discussion, No Feature Compromise, KYB, legal, labour, payout, insurance, PSP, financial, privacy, security, API, QA and market release gates. No new independent Mobile/Backend decisions, gaps, WPs or visual-only acceptances. Public repository record limited to product scope. Fleet discussion 9/24 accepted; next FLEET-10 Delivery Fleet Operations. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
