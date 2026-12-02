@@ -26,8 +26,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | Topic | Scope | Status |
 |---|---|---|
 | FLEET-01 | Global Fleet Architecture & UX | Accepted |
-| FLEET-02 | Dashboard Design System & Navigation | Next |
-| FLEET-03 | Fleet Registration, KYB & Onboarding | Pending |
+| FLEET-02 | Dashboard Design System & Navigation | Accepted |
+| FLEET-03 | Fleet Registration, KYB & Onboarding | Next |
 | FLEET-04 | Vehicle Management | Pending |
 | FLEET-05 | Driver & Rider Management | Pending |
 | FLEET-06 | Live Fleet Map & GPS Tracking | Pending |
@@ -51,3 +51,20 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | FLEET-24 | Final Fleet Dashboard Reconciliation | Pending |
 
 Roadmap is planning, not 24 independent new business decisions. Reconcile equivalent topics before proposing unresolved Fleet-specific adaptation. Source baseline: inspected main app/routes.ts and app/routes/home.tsx still starter routes; no production Fleet implementation established. Exact repository ownership boundaries, deployment topology, browser session, API integration, design and operational verification remain open. Website WEB-06 discussion remains paused, not cancelled. Markdown only; no code, database, configuration, dependencies, manual tests/builds or deployment changes.
+
+## FLEET-02 — Accepted Dashboard Design System & Navigation (2026-12-02)
+
+| Reference | Accepted Fleet adaptation |
+|---|---|
+| FLEET-02-01 | Reuse canonical Ringdo semantic design tokens and accessible shared components; light primary #006B55, dark primary #52CFA6. |
+| FLEET-02-02 | Light, Dark and System appearance; protected operational status semantics remain independent of themes. |
+| FLEET-02-03 | Grouped role-aware sidebar and compact navigation; presentation is not authorization. |
+| FLEET-02-04 | Dynamic category-specific navigation from effective authorized capabilities. |
+| FLEET-02-05 | Authorized Company and workspace switcher, revalidate context and isolate scoped state. |
+| FLEET-02-06 | Desktop expanded/collapsed sidebar, tablet drawer/compact layout, mobile task-focused adaptive interface. |
+| FLEET-02-07 | Accessible operational status text and icons, separate eligibility, connectivity, assignment and maintenance dimensions; no color-only state. |
+| FLEET-02-08 | Vehicle-specific imagery and lightweight markers; no static icon as evidence of live position. |
+| FLEET-02-09 | Reuse country localization, typography, approved assets and RTL; preserve currency and market independence. |
+| FLEET-02-10 | Shared UI foundation without duplicate identity, financial or business authority. |
+
+Reconcile FLEET-01, shared Mobile design/localization and Web design principles without duplicate counting. Role matrix, group ordering and sample prototype are qualified presentation directions, not new permission grants, actual GPS or verified finance. Ordinary public Website dual-language restriction does not silently change other workspace language policies. Exact shared package topology, permission projection, browser theme integration, responsive behavior, asset licensing, contrast, keyboard and RTL QA remain open. Preserve all prior category/financial/legal/labour/insurance/PSP/privacy/security/API/QA gates, 36 OPEN master work packages, AI First, No Duplicate Discussion and No Feature Compromise. No new independent Mobile/Backend decision, gap or WP or visual-only acceptance. Fleet discussion 2/24 accepted. Next FLEET-03 onboarding, prior acceptance first. Markdown only; no code, DB, configuration, dependencies, manual tests or deployment.
