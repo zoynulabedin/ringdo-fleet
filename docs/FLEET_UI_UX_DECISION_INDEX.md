@@ -37,8 +37,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | FLEET-10 | Delivery Fleet Operations | Accepted |
 | FLEET-11 | Cargo & Logistics Operations | Accepted |
 | FLEET-12 | House Shifting & Moving Crew | Accepted |
-| FLEET-13 | Maintenance & Asset Management | Next |
-| FLEET-14 | Fuel & Operating Expense Management | Pending |
+| FLEET-13 | Maintenance & Asset Management | Accepted (qualified) |
+| FLEET-14 | Fuel & Operating Expense Management | Next (integration review) |
 | FLEET-15 | Revenue, Commission & Settlement | Pending |
 | FLEET-16 | Driver Salary, Payroll & Incentives | Pending |
 | FLEET-17 | Accounting & Profitability | Pending |
@@ -238,3 +238,44 @@ Reconcile RDO-20261105-22, CG-R03-E01–E11, I01–I11, J01–J12, CG-R05 and FL
 | FLEET-12-10 | Fleet-scoped API, privacy, finance and independent release verification; separate operational completion, verified settlement and closure. |
 
 Reconcile CG-R03, CG-R04, CG-R05-F01–F09 and H01–H08, HS-M01–40, RDO-20261105-20..26 and FLEET-01–11 without duplicate independent counting. Preserve CG-R05 closed product discussion 8/8, 63 qualified numbered references, 39 illustrative UX directions, eight H checkpoints and narrowed E scope (not blanket E01–E14 acceptance). Preserve Pabna P0 Shop/Food/Rider, P1 General Cargo/House Shifting, P2 ordinary office/retail/warehouse and eligible managed projects, P3 advanced industrial deferred; server room initially OFF/deferred, advanced docks, heavy machinery, factory and crane/rigging deferred. Preserve existing pricing, 10% eligible commercial commission plus applicable VAT, genuine compensation/pass-through/tips/tax zero commission, no duplicate parent-child invoice/payment/commission, no mandatory subscription/separate customer fee default, exact lawful payer/beneficiary, private workforce compensation, verified settlement, no automatic interruption payout, protected quotation and authorized changes. Shop/Food zero goods commission, exact originating Branch BASE, independent Rider no product COD and strict shared capacity unchanged. All historical inventories and 36 OPEN master work packages preserved; AI First, No Duplicate Discussion, No Feature Compromise within selected scope; legal, labour, KYB, insurance, payout, PSP, financial, privacy, security, API, QA and market release gates remain open. CG-R05-F/H source records inspected; attempted CG-R03-F path returned 404, full source reconciliation and executable API verification pending. Illustrative layouts, crew allocations, timeline, quotation calculator and companion task mockup are not production evidence or new visual-only acceptance. No new independent Mobile/Backend decision, gap or WP. Public repository record limited to product scope. Fleet discussion 12/24 accepted; next FLEET-13 Maintenance & Asset Management. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
+
+## Backend-Driven Dashboard Design Policy — Founder Accepted (2026-12-02)
+
+Applies to all Ringdo dashboards. Existing executable Backend features and previously accepted canonical Backend requirements define scope. Distinguish source-backed implementation, accepted-but-pending integration, unsupported expansion and unresolved verification. No new business feature, engine, financial authority or permission grant from Dashboard planning. UI/UX improvements only within existing scope. Pending integrations are not operational; unavailable actions remain inaccessible. AI First, No Duplicate Discussion, No Feature Compromise within approved scope; all historical records and 36 OPEN master work packages preserved. Subsequent topics are integration reviews; close by prior acceptance where equivalent, without artificial new decision IDs.
+
+### FLEET-01–13 targeted reconciliation
+
+| Topic | Qualified scope and evidence status |
+|---|---|
+| 01 | Existing Fleet workspace; registration foundation only. |
+| 02 | Shared responsive presentation; no new authorization. |
+| 03 | Registration foundation; KYB and activation pending. |
+| 04 | Existing individual vehicle eligibility foundation; Fleet inventory integration pending. |
+| 05 | Invitation and membership lifecycle foundation; operational membership inactive pending gates. |
+| 06 | Existing booking-scoped location foundation; Fleet-wide authorization pending. |
+| 07 | Shared dispatch foundation; Fleet atomic assignment integration unverified. |
+| 08 | Person capacity foundation; full vehicle/crew scheduling integration pending. |
+| 09 | Existing Ride policies and profitability; Fleet integration pending. |
+| 10 | Existing courier/BASE/settlement policy; Fleet integration pending. |
+| 11 | Existing Cargo quote, custody and component policy; executable integration pending. |
+| 12 | Existing Moving project, crew and inventory policy; executable integration pending. |
+| 13 | Existing maintenance, safety, private expenses and economic depreciation; Fleet integration unverified. |
+
+Historical sections are retained without deletion or renumbering. Supersede unsupported Dashboard-only expansions: exclude manufacturer/model master administration, dedicated GPS hardware management without approved evidence, new contract engine, GPS-based attendance/payroll automation, dedicated predictive maintenance engine, workshop directory, standalone maintenance work orders, spare-parts inventory/procurement, automated diagnostics, standalone asset ERP and automated asset replacement. Advanced KYB/evidence forms and lawful workforce agreements remain only within previously approved scope and verified API contracts. No removal of established Backend requirements; uncertain items stay unavailable until canonical evidence establishes scope. This is targeted source reconciliation, not exhaustive route/schema/runtime verification. Policy recorded here only; other repositories unchanged.
+
+## FLEET-13 — Accepted qualified Maintenance & Asset Management (2026-12-02)
+
+| Reference | Qualified existing scope |
+|---|---|
+| FLEET-13-01 | Existing vehicle maintenance presentation (CG-R03-E08). |
+| FLEET-13-02 | Approved private maintenance scheduling (E08). |
+| FLEET-13-03 | Maintenance condition and expense records, no new work-order engine (E08, RS-R04-O11). |
+| FLEET-13-04 | Existing usage and condition information where supported (O04, E08). |
+| FLEET-13-05 | Unsafe vehicle restrictions and qualified assessment before return to service (E08). |
+| FLEET-13-06 | Shared maintenance windows and confirmed booking protection, safe recovery (CG-R03-G). |
+| FLEET-13-07 | Existing lawful ownership and financing cost presentation, no asset ERP (E01, O05–O06). |
+| FLEET-13-08 | Private maintenance expenses and economic depreciation without duplicate allocation (O04–O06, O11). |
+| FLEET-13-09 | Existing AI advisory cost/utilization insights only (O12); no mechanical certification. |
+| FLEET-13-10 | Existing scoped authorization, API and independent release verification (E08, E10). |
+
+Reconcile RDO-20261105-22, CG-R03-E08/G, RS-R04-O04–O06/O11–O12 and FLEET-01–12. No new independent business decisions, gap IDs, work packages or visual-only acceptances. No new numerical maintenance, depreciation, safety or accounting defaults. Current Fleet registration and invitation foundation does not establish operational activation, maintenance API or permission to inspect unrelated Rider documents. Preserve independent human verification, strict shared capacity, existing category/financial/beneficiary/custody rules and legal, labour, KYB, payout, insurance, PSP, security, privacy, API, QA and market gates. Synthetic previews are not actual records or runtime evidence. Public record product-level only. 13/24 topics accepted (qualified); next FLEET-14 existing Fuel & Operating Expense integration review. Markdown only; no application code, database, configuration, dependencies, tests or deployment.
