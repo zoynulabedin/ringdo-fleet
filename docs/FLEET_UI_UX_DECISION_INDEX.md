@@ -27,8 +27,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 |---|---|---|
 | FLEET-01 | Global Fleet Architecture & UX | Accepted |
 | FLEET-02 | Dashboard Design System & Navigation | Accepted |
-| FLEET-03 | Fleet Registration, KYB & Onboarding | Next |
-| FLEET-04 | Vehicle Management | Pending |
+| FLEET-03 | Fleet Registration, KYB & Onboarding | Accepted |
+| FLEET-04 | Vehicle Management | Next |
 | FLEET-05 | Driver & Rider Management | Pending |
 | FLEET-06 | Live Fleet Map & GPS Tracking | Pending |
 | FLEET-07 | Booking & Dispatch Management | Pending |
@@ -68,3 +68,20 @@ Roadmap is planning, not 24 independent new business decisions. Reconcile equiva
 | FLEET-02-10 | Shared UI foundation without duplicate identity, financial or business authority. |
 
 Reconcile FLEET-01, shared Mobile design/localization and Web design principles without duplicate counting. Role matrix, group ordering and sample prototype are qualified presentation directions, not new permission grants, actual GPS or verified finance. Ordinary public Website dual-language restriction does not silently change other workspace language policies. Exact shared package topology, permission projection, browser theme integration, responsive behavior, asset licensing, contrast, keyboard and RTL QA remain open. Preserve all prior category/financial/legal/labour/insurance/PSP/privacy/security/API/QA gates, 36 OPEN master work packages, AI First, No Duplicate Discussion and No Feature Compromise. No new independent Mobile/Backend decision, gap or WP or visual-only acceptance. Fleet discussion 2/24 accepted. Next FLEET-03 onboarding, prior acceptance first. Markdown only; no code, DB, configuration, dependencies, manual tests or deployment.
+
+## FLEET-03 — Accepted Fleet Registration, KYB & Onboarding (2026-12-02)
+
+| Reference | Accepted Fleet adaptation |
+|---|---|
+| FLEET-03-01 | Canonical verified personal account onboarding; phone verification alone is not legal identity verification. |
+| FLEET-03-02 | Adaptive individual Owner, Owner-Driver and Company registration; lawful operating model and representative authority independently established. |
+| FLEET-03-03 | Country-specific business information forms from approved requirements; no universal incorporation or document requirement. |
+| FLEET-03-04 | Applicable dynamic KYB evidence checklist, purpose limitation and approved evidence reuse; no unnecessary collection. |
+| FLEET-03-05 | Independent requested category capabilities; application intent never activates a category or vehicle. |
+| FLEET-03-06 | Resumable onboarding and truthful authoritative application status, including pending and restricted access. |
+| FLEET-03-07 | AI-assisted evidence processing, independent accountable human final verification; no autonomous approval or rejection. |
+| FLEET-03-08 | Separate registration, KYB, labour, payout, market/category and actual driver/vehicle operational readiness gates. |
+| FLEET-03-09 | Correction, resubmission, independent appeal and accessible support under existing policies. |
+| FLEET-03-10 | Reconcile existing Backend contracts and independently verify complete onboarding, evidence, authorization and activation lifecycle before release. |
+
+Reuses RDO-20261105-11, CG-R03-E01–E11, prior canonical identity and onboarding requirements, FLEET-01 and FLEET-02. No duplicate independent decisions, gap IDs, work packages or visual-only acceptances. All historical requirements, 36 OPEN master work packages and pending legal, labour, insurance, PSP, security, API and QA gates preserved. The reviewed registration and membership foundation does not establish operational activation or complete KYB. A historical MOB-IR-03-G companion path was not resolved; full reconciliation remains pending. Illustrative document lists, progress states and UI controls are not actual legal checklists, evidence uploads, account approvals or live activation. No new numeric, financial, document or permission policy. Public repository record intentionally limited to product-level scope. Fleet discussion 3/24 accepted; next FLEET-04 Vehicle Management. No application code, database, configuration, dependencies, tests or deployment changes.
