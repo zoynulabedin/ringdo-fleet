@@ -31,8 +31,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | FLEET-04 | Vehicle Management | Accepted |
 | FLEET-05 | Driver & Rider Management | Accepted |
 | FLEET-06 | Live Fleet Map & GPS Tracking | Accepted |
-| FLEET-07 | Booking & Dispatch Management | Next |
-| FLEET-08 | Scheduling & Shift Management | Pending |
+| FLEET-07 | Booking & Dispatch Management | Accepted |
+| FLEET-08 | Scheduling & Shift Management | Next |
 | FLEET-09 | Ride Sharing Fleet Operations | Pending |
 | FLEET-10 | Delivery Fleet Operations | Pending |
 | FLEET-11 | Cargo & Logistics Operations | Pending |
@@ -136,3 +136,20 @@ Reconcile RDO-20261105-11, RDO-20261105-22, CG-R03-E01–E11, RS-R04-O and exist
 | FLEET-06-10 | Fleet-specific authorization, vehicle binding, API, security, privacy, device and scalability verification before release. |
 
 Reconcile RS-R04-O09, RS-R04-R01–R18, LM-RS-01–10, CG-R03-J01–J12, CN-02-F, existing shared location policies and FLEET-01–05 without duplicate independent counting. Preserve Cargo-specific accepted initial adaptive GPS and active-moving freshness policy; do not extend numerical targets to Ride or Delivery or treat them as measured throughput. Existing booking participant tracking foundation does not establish Fleet multi-vehicle authorization. Dedicated GPS devices, route provider, retention, background tracking, browser subscription lifecycle, cross-Fleet isolation and load/device QA remain pending. All historical decisions and inventories, 36 OPEN master work packages, AI First, No Duplicate Discussion, No Feature Compromise, strict shared capacity and legal, labour, payout, KYB, insurance, PSP, financial, privacy, security, API and country release gates preserved. Illustrative maps, GPS frames, ETA, alerts and ingress calculations are not actual telemetry or performance evidence; no new independent Mobile/Backend decision, gap, WP or visual-only acceptance. Public repository record limited to product scope. Fleet discussion 6/24 accepted; next FLEET-07 Booking & Dispatch Management. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
+
+## FLEET-07 — Accepted Booking & Dispatch Management (2026-12-02)
+
+| Reference | Accepted Fleet adaptation |
+|---|---|
+| FLEET-07-01 | Unified authorized Fleet booking queue, only own scoped bookings/offers; no new booking authority. |
+| FLEET-07-02 | Category-specific booking details, milestones and lifecycle; separate offer, acceptance, assignment, service and settlement states. |
+| FLEET-07-03 | Manual exact Driver–Vehicle assignment by authorized actor, with applicable worker consent and resource eligibility. |
+| FLEET-07-04 | AI-assisted eligible candidate recommendations, explainable and subject to authorized human confirmation; no AI eligibility override. |
+| FLEET-07-05 | Existing deterministic automatic Fleet assignment default OFF, subject to company authorization, worker consent, integration and safety/release gates. |
+| FLEET-07-06 | Shared canonical resource capacity, hard eligibility and conflict presentation; P0 incompatible assignment prohibition and existing batching restrictions preserved. |
+| FLEET-07-07 | Authoritative atomic confirmation of required resources and applicable financial commitment; one valid winner per authorized component, no orphan commitment, no UI-only success. |
+| FLEET-07-08 | Scoped dispatch board, offer lifecycle and realtime updates; visual card movement cannot bypass validated transitions. |
+| FLEET-07-09 | Category-specific expiry, retry, unavailable resource, insufficient funding, controlled replacement, safety/custody and recovery workflows; reconcile uncertain outcomes before retry. |
+| FLEET-07-10 | Fleet-scoped authorization, API, concurrency, financial and independent verification; reuse shared Dispatch Core with category adapters, not a duplicate engine. |
+
+Reconcile CG-R03-E03–E05, G01–G11, H and I, Delivery Partners Topic03, existing Ride/Delivery/Cargo policies and FLEET-01–06 without duplicate independent counting. Preserve strict Buyer Radar separate from dispatch search, P0 single incompatible active job limits, future multi-order batching OFF, category-specific TTL/ranking/retry and consent policies, exact originating Branch BASE atomic hold where applicable, Shop/Food zero goods commission, independent Rider no product COD, exact lawful beneficiary and single applicable commission; do not substitute Home Services escrow for courier funding. No new fee, numeric, role or dispatch policy. Fleet operational membership remains blocked in reviewed foundation pending KYB, labour and payout gates; complete Fleet booking queue, exact pair assignment, shared capacity and atomic executable enforcement unverified. Preserve all historical decisions/inventories, 36 OPEN master work packages, independent human verification, AI First, No Duplicate Discussion, No Feature Compromise and legal, insurance, PSP, financial, privacy, security, API, QA and market release gates. Demo queue, recommendations, ETA, amounts and local assignment state are illustrative only, not production eligibility or transactional evidence. No new independent Mobile/Backend decisions, gaps, WPs or visual-only acceptances. Public repository record limited to product scope. Fleet discussion 7/24 accepted; next FLEET-08 Scheduling & Shift Management. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
