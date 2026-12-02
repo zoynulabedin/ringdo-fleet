@@ -30,8 +30,8 @@ Reuse RDO-20261105-22 (eight Cargo Fleet & Logistics modules), CG-R03-E01–E11 
 | FLEET-03 | Fleet Registration, KYB & Onboarding | Accepted |
 | FLEET-04 | Vehicle Management | Accepted |
 | FLEET-05 | Driver & Rider Management | Accepted |
-| FLEET-06 | Live Fleet Map & GPS Tracking | Next |
-| FLEET-07 | Booking & Dispatch Management | Pending |
+| FLEET-06 | Live Fleet Map & GPS Tracking | Accepted |
+| FLEET-07 | Booking & Dispatch Management | Next |
 | FLEET-08 | Scheduling & Shift Management | Pending |
 | FLEET-09 | Ride Sharing Fleet Operations | Pending |
 | FLEET-10 | Delivery Fleet Operations | Pending |
@@ -119,3 +119,20 @@ Reconcile RDO-20261105-11, RDO-20261105-22, CG-R03-E01–E11 and existing Ride, 
 | FLEET-05-10 | Fleet-scoped privacy, API and authorization verification; task-scoped location only, no routine off-duty personal tracking. |
 
 Reconcile RDO-20261105-11, RDO-20261105-22, CG-R03-E01–E11, RS-R04-O and existing shared identity, Rider, Delivery, Ride and Cargo policies without duplicate independent counting. Preserve FLEET-01–04, all historical decisions and inventories, 36 OPEN master work packages, AI First, No Duplicate Discussion and No Feature Compromise. Independent human verification, legal, labour, payout, insurance, PSP, financial, privacy, security, API, QA and country activation gates remain open. Reviewed membership foundation and inactive Fleet acceptance do not establish active operational membership, full delegated permissions, workforce agreements, payroll or cross-Fleet capacity enforcement. Preserve independent Rider no product COD, exact originating Branch BASE and all category-specific financial and dispatch invariants. Example profiles, agreements, active statuses and UI are illustrative only; no new independent Mobile/Backend decision, gap, WP or visual-only acceptance. Public repository record limited to product-level scope. Fleet discussion 5/24 accepted; next FLEET-06 Live Fleet Map & GPS Tracking. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
+
+## FLEET-06 — Accepted Live Fleet Map & GPS Tracking (2026-12-02)
+
+| Reference | Accepted Fleet adaptation |
+|---|---|
+| FLEET-06-01 | Private authorized operational Fleet Map; separate public discovery and booking participant scopes; no ownership-only tracking grant. |
+| FLEET-06-02 | Vehicle-class markers, verified heading and movement; interpolate only between valid observations, no fabricated progression; offline inventory not live position. |
+| FLEET-06-03 | Category, vehicle, operational state and connectivity filters with accessible list equivalent; independent dimensions, no eligibility bypass. |
+| FLEET-06-04 | Scoped selected vehicle, assignment, route, speed, ETA and milestones; uncertainty explicit; GPS alone cannot establish custody, completion or fare. |
+| FLEET-06-05 | Actual observation time, freshness, accuracy, validity and connection state; qualified last valid position only when still authorized; no universal new numeric defaults. |
+| FLEET-06-06 | Lawful purpose-limited route history, scoped access, revocation, minimization and retention; no routine off-duty surveillance or unrelated company tracking. |
+| FLEET-06-07 | Operational alerts and direct urgent safety response; distinguish network errors, legitimate diversions and suspected violations. |
+| FLEET-06-08 | Reuse shared location ingestion and realtime infrastructure, scoped subscriptions, differential rendering, bounded fan-out and necessary durable evidence; no duplicate GPS engine. |
+| FLEET-06-09 | AI-assisted GPS integrity and operational insights, independent human review and appeal; no GPS-only guilt, automatic financial penalty or unsafe action. |
+| FLEET-06-10 | Fleet-specific authorization, vehicle binding, API, security, privacy, device and scalability verification before release. |
+
+Reconcile RS-R04-O09, RS-R04-R01–R18, LM-RS-01–10, CG-R03-J01–J12, CN-02-F, existing shared location policies and FLEET-01–05 without duplicate independent counting. Preserve Cargo-specific accepted initial adaptive GPS and active-moving freshness policy; do not extend numerical targets to Ride or Delivery or treat them as measured throughput. Existing booking participant tracking foundation does not establish Fleet multi-vehicle authorization. Dedicated GPS devices, route provider, retention, background tracking, browser subscription lifecycle, cross-Fleet isolation and load/device QA remain pending. All historical decisions and inventories, 36 OPEN master work packages, AI First, No Duplicate Discussion, No Feature Compromise, strict shared capacity and legal, labour, payout, KYB, insurance, PSP, financial, privacy, security, API and country release gates preserved. Illustrative maps, GPS frames, ETA, alerts and ingress calculations are not actual telemetry or performance evidence; no new independent Mobile/Backend decision, gap, WP or visual-only acceptance. Public repository record limited to product scope. Fleet discussion 6/24 accepted; next FLEET-07 Booking & Dispatch Management. Markdown only; no application code, database, configuration, dependencies, manual tests or deployment.
