@@ -1,0 +1,142 @@
+.fleet-review-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-end: 18px;
+}
+.fleet-review-filters .field {
+  flex: 1 1 145px;
+  margin: 0;
+  min-width: 0;
+}
+.fleet-review-filters .field :is(input, select) {
+  width: 100%;
+}
+.fleet-review-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.fleet-review-metrics > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.fleet-review-metrics dt,
+.fleet-review-note,
+.fleet-review-disclosure small {
+  color: var(--subtle);
+}
+.fleet-review-metrics dd {
+  margin: 7px 0 0;
+  font-size: clamp(1.1rem, 2vw, 1.65rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.fleet-review-panel {
+  padding: clamp(16px, 2vw, 24px);
+  margin-block: 16px;
+}
+.fleet-review-panel .fleet-review-metrics {
+  margin: 14px 0 0;
+}
+.fleet-review-heading,
+.fleet-review-disclosure summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fleet-review-disclosure {
+  border-block-start: 1px solid var(--border);
+  padding-block: 12px;
+  margin-block-start: 10px;
+}
+.fleet-review-disclosure summary {
+  cursor: pointer;
+}
+.fleet-review-disclosure summary:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.fleet-review-disclosure summary small {
+  display: block;
+}
+.fleet-review-disclosure[open] > p,
+.fleet-review-note {
+  margin-block-start: 12px;
+}
+.fleet-review-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+}
+.fleet-review-cards article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  margin: 0;
+}
+.fleet-review-cards article > svg {
+  color: var(--accent);
+}
+.fleet-review-cards .text-button {
+  margin-block-start: auto;
+}
+.fleet-review-utilization {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+.fleet-review-utilization li {
+  padding-block: 12px;
+  border-block-start: 1px solid var(--border);
+}
+.fleet-review-utilization li > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+.fleet-review-utilization small,
+.fleet-review-utilization span {
+  color: var(--subtle);
+}
+.fleet-review-utilization meter {
+  display: block;
+  width: 100%;
+  height: 12px;
+  accent-color: var(--accent);
+}
+:is(.fleet-review-disclosure, .fleet-review-statements) .badge-amber {
+  background: #fff2cc;
+  color: #674900;
+}
+:is(.fleet-review-disclosure, .fleet-review-statements) .badge-green {
+  background: #e0f2e8;
+  color: #195c42;
+}
+.fleet-frame[data-theme="dark"]
+  :is(.fleet-review-disclosure, .fleet-review-statements)
+  .badge-amber {
+  background: #40351b;
+  color: #ffe397;
+}
+.fleet-frame[data-theme="dark"]
+  :is(.fleet-review-disclosure, .fleet-review-statements)
+  .badge-green {
+  background: #173d31;
+  color: #8ce3ba;
+}
+@media (max-width: 600px) {
+  .fleet-review-filters .field {
+    flex-basis: 46%;
+  }
+  .fleet-review-panel .record-details dl > div {
+    gap: 10px;
+  }
+}

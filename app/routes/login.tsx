@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { data, Form, Link, redirect, useNavigation } from "react-router";
 import type { Route } from "./+types/login";
 import { portal } from "../config";
 import { Icon } from "../components/icon";
+import "../fleet/account.css";
+import { FleetAppearanceSelect, useFleetAppearance } from "../fleet/appearance";
 import { safeOrigin } from "../lib/policy";
 import { safeReturnPath } from "../lib/domain";
 import { rawBackend, APIError, apiBase } from "../lib/api.server";
@@ -20,7 +22,7 @@ export function meta() {
 }
 export const headers = () => ({ "Cache-Control": "private, no-store" });
 export async function loader({ request }: Route.LoaderArgs) {
-  const { session } = await readSession(request);
+  const { session, storage } = await readSession(request);
   if (session?.get("user") && portal.roles.includes(session.get("user")!.role))
     return redirect("/");
   return data(
@@ -32,7 +34,8 @@ export async function loader({ request }: Route.LoaderArgs) {
           : "credentials",
       phone: session?.get("phone") ?? "",
       next: safeReturnPath(new URL(request.url).searchParams.get("next")),
-      configured: !!apiBase(),
+      configured: !!storage && !!apiBase(),
+      previewAvailable: process.env.PORTAL_ENABLE_PREVIEW !== "false",
     },
     { headers: { "Cache-Control": "private, no-store" } },
   );
@@ -48,7 +51,7 @@ export async function action({ request }: Route.ActionArgs) {
     return data(
       {
         error:
-          "Sign-in is being prepared. You can explore the sample workspace meanwhile.",
+          "Sign-in is being prepared. Please contact your Ringdo administrator.",
         step: "credentials",
       },
       { status: 503 },
@@ -219,80 +222,138 @@ export default function Login({
   const busy = navigation.state !== "idle";
   const step = actionData?.step ?? loaderData.step;
   const team = portal.id === "team";
+  const fleet = portal.id === "fleet";
+  const appearance = useFleetAppearance(fleet);
+  useEffect(() => {
+    if (!fleet) return;
+    try {
+      setBn(localStorage.getItem("ringdo-language") === "bn");
+    } catch {}
+  }, [fleet]);
+  useEffect(() => {
+    if (fleet) document.documentElement.lang = bn ? "bn" : "en";
+  }, [fleet, bn]);
+  const Heading = fleet ? "h1" : "h2";
   const phone =
     "phone" in (actionData ?? {})
       ? String((actionData as { phone?: string }).phone ?? loaderData.phone)
       : loaderData.phone;
   return (
-    <div className="auth-page">
-      <aside className="auth-story">
-        <Link to="/" className="brand">
-          <span className="brand-mark">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span>ringdo</span>
-        </Link>
-        <div>
-          <div className="eyebrow">
-            {t("GOOD THINGS ARE CLOSE BY", "প্রয়োজনের সবকিছু কাছেই")}
+    <div
+      className={
+        fleet
+          ? "portal-app portal-fleet fleet-frame fleet-account"
+          : "auth-page"
+      }
+      data-theme={fleet ? appearance.theme : undefined}
+    >
+      {fleet ? (
+        <header className="fleet-account-photo">
+          <img src="/fleet-depot.jpg" alt="" />
+          <Link
+            to="/"
+            className="fleet-brand"
+            aria-label={t("Ringdo Fleet home", "রিংডো ফ্লিট হোম")}
+          >
+            <span className="brand-mark" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="fleet-wordmark">
+              ringdo<span>fleet</span>
+            </span>
+          </Link>
+        </header>
+      ) : (
+        <aside className="auth-story">
+          <Link to="/" className="brand">
+            <span className="brand-mark">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>ringdo</span>
+          </Link>
+          <div>
+            <div className="eyebrow">
+              {t("GOOD THINGS ARE CLOSE BY", "প্রয়োজনের সবকিছু কাছেই")}
+            </div>
+            <h1>
+              {t("Closer to a better everyday.", "আরও সহজ প্রতিদিনের কাছে।")}
+            </h1>
+            <p>
+              {t(
+                "A trusted local connection for the people, places and services that make your day.",
+                "প্রতিদিনের প্রয়োজনের মানুষ, দোকান আর সেবার সঙ্গে বিশ্বস্ত যোগাযোগ।",
+              )}
+            </p>
+            <div className="auth-illustration">
+              <span className="auth-ring" />
+              <span className="auth-store">
+                <Icon name={portal.icon} size={95} />
+              </span>
+              <span className="auth-bubble one">
+                <Icon name="shield" />
+                Verified connections
+              </span>
+              <span className="auth-bubble two">
+                <Icon name="location" />
+                Right around the corner
+              </span>
+            </div>
           </div>
-          <h1>
-            {t("Closer to a better everyday.", "আরও সহজ প্রতিদিনের কাছে।")}
-          </h1>
-          <p>
-            {t(
-              "A trusted local connection for the people, places and services that make your day.",
-              "প্রতিদিনের প্রয়োজনের মানুষ, দোকান আর সেবার সঙ্গে বিশ্বস্ত যোগাযোগ।",
-            )}
-          </p>
-          <div className="auth-illustration">
-            <span className="auth-ring" />
-            <span className="auth-store">
-              <Icon name={portal.icon} size={95} />
-            </span>
-            <span className="auth-bubble one">
-              <Icon name="shield" />
-              Verified connections
-            </span>
-            <span className="auth-bubble two">
-              <Icon name="location" />
-              Right around the corner
-            </span>
-          </div>
-        </div>
-        <span>© 2026 Ringdo · {portal.name}</span>
-      </aside>
+          <span>© 2026 Ringdo · {portal.name}</span>
+        </aside>
+      )}
       <main className="auth-main">
         <div className="auth-top">
-          <Link to="/?preview=1">
-            {t("Explore the preview", "প্রিভিউ দেখুন")}
-            <Icon name="arrow" size={15} />
-          </Link>
-          <button className="language-button" onClick={() => setBn(!bn)}>
+          {!fleet && loaderData.previewAvailable && (
+            <Link to="/?preview=1">
+              {t("Explore the preview", "প্রিভিউ দেখুন")}
+              <Icon name="arrow" size={15} />
+            </Link>
+          )}
+          <button
+            className={fleet ? "fleet-language" : "language-button"}
+            onClick={() => {
+              setBn(!bn);
+              if (fleet)
+                try {
+                  localStorage.setItem("ringdo-language", bn ? "en" : "bn");
+                } catch {}
+            }}
+            aria-label={bn ? "Switch to English" : "বাংলায় দেখুন"}
+          >
             {bn ? "EN" : "বাংলা"}
           </button>
+          {fleet && <FleetAppearanceSelect appearance={appearance} t={t} />}
         </div>
         <section className="auth-card">
-          <span className="auth-symbol">
-            <Icon name={step === "2fa" ? "shield" : portal.icon} size={27} />
-          </span>
-          <p className="eyebrow">{portal.name.toUpperCase()}</p>
-          <h2>
-            {t(
-              step === "2fa"
-                ? "One more step."
-                : step === "otp"
-                  ? "Check your phone."
-                  : "Welcome to your workspace.",
-              step === "2fa"
-                ? "আর একটি ধাপ।"
-                : step === "otp"
-                  ? "আপনার ফোনে দেখুন।"
-                  : "আপনার ওয়ার্কস্পেসে স্বাগতম।",
-            )}
-          </h2>
+          {!fleet && (
+            <span className="auth-symbol">
+              <Icon name={step === "2fa" ? "shield" : portal.icon} size={27} />
+            </span>
+          )}
+          {!fleet && <p className="eyebrow">{portal.name.toUpperCase()}</p>}
+          <Heading>
+            {fleet
+              ? step === "otp"
+                ? t("Verify your phone", "ফোন নম্বর যাচাই করুন")
+                : t("Sign in to Ringdo Fleet", "রিংডো ফ্লিটে সাইন ইন করুন")
+              : t(
+                  step === "2fa"
+                    ? "One more step."
+                    : step === "otp"
+                      ? "Check your phone."
+                      : "Welcome to your workspace.",
+                  step === "2fa"
+                    ? "আর একটি ধাপ।"
+                    : step === "otp"
+                      ? "আপনার ফোনে দেখুন।"
+                      : "আপনার ওয়ার্কস্পেসে স্বাগতম।",
+                )}
+          </Heading>
           <p>
             {t(
               step === "2fa"
@@ -316,120 +377,141 @@ export default function Login({
               {actionData.error}
             </div>
           )}
+          {!loaderData.configured && (
+            <div className="notice" role="status">
+              <Icon name="clock" size={18} />
+              <span>
+                {t(
+                  "Sign-in is unavailable. Contact your Ringdo administrator for access.",
+                  "সাইন ইন এখন বন্ধ। প্রবেশাধিকারের জন্য আপনার রিংডো প্রশাসকের সঙ্গে যোগাযোগ করুন।",
+                )}
+              </span>
+            </div>
+          )}
           <Form method="post">
-            <input type="hidden" name="next" value={loaderData.next} />
-            {team && step === "credentials" ? (
-              <>
-                <label className="field">
-                  <span>{t("Work email", "অফিসের ইমেইল")}</span>
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="username"
-                    maxLength={200}
-                  />
-                </label>
-                <label className="field">
-                  <span>{t("Password", "পাসওয়ার্ড")}</span>
-                  <input
-                    name="password"
-                    type="password"
-                    required
-                    autoComplete="current-password"
-                    maxLength={200}
-                  />
-                </label>
-              </>
-            ) : !team && step === "credentials" ? (
-              <>
-                <label className="field">
-                  <span>{t("Country", "দেশ")}</span>
-                  <select name="country">
-                    <option value="BD">Bangladesh (+880)</option>
-                  </select>
-                </label>
-                <label className="field">
-                  <span>{t("Phone number", "ফোন নম্বর")}</span>
-                  <input
-                    name="phone"
-                    type="tel"
-                    required
-                    autoComplete="tel"
-                    placeholder="01712 345678"
-                    minLength={7}
-                    maxLength={25}
-                  />
-                </label>
-              </>
-            ) : (
-              <>
-                <input type="hidden" name="phone" value={phone} />
-                <input type="hidden" name="country" value="BD" />
-                <label className="field">
-                  <span>{t("Six-digit code", "ছয় সংখ্যার কোড")}</span>
-                  <input
-                    name="code"
-                    className="otp-input"
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    pattern="[0-9]{6}"
-                    required
-                    minLength={6}
-                    maxLength={6}
-                  />
-                </label>
-              </>
-            )}
-            <button
-              className="button primary full"
-              disabled={busy}
-              name="intent"
-              value={
-                team
-                  ? step === "2fa"
-                    ? "2fa"
-                    : "credentials"
-                  : step === "otp"
-                    ? "verify-otp"
-                    : "send-otp"
-              }
-            >
-              {t(
-                busy
-                  ? "Please wait…"
-                  : step === "otp" || step === "2fa"
-                    ? "Verify & continue"
-                    : team
-                      ? "Continue securely"
-                      : "Send verification code",
-                busy
-                  ? "অপেক্ষা করুন…"
-                  : step === "otp" || step === "2fa"
-                    ? "যাচাই করে এগিয়ে যান"
-                    : team
-                      ? "নিরাপদে এগিয়ে যান"
-                      : "যাচাইয়ের কোড পাঠান",
+            <fieldset disabled={!loaderData.configured || busy}>
+              <input type="hidden" name="next" value={loaderData.next} />
+              {team && step === "credentials" ? (
+                <>
+                  <label className="field">
+                    <span>{t("Work email", "অফিসের ইমেইল")}</span>
+                    <input
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="username"
+                      maxLength={200}
+                    />
+                  </label>
+                  <label className="field">
+                    <span>{t("Password", "পাসওয়ার্ড")}</span>
+                    <input
+                      name="password"
+                      type="password"
+                      required
+                      autoComplete="current-password"
+                      maxLength={200}
+                    />
+                  </label>
+                </>
+              ) : !team && step === "credentials" ? (
+                <>
+                  <label className="field">
+                    <span>{t("Country", "দেশ")}</span>
+                    <select name="country">
+                      <option value="BD">
+                        {t("Bangladesh (+880)", "বাংলাদেশ (+৮৮০)")}
+                      </option>
+                    </select>
+                  </label>
+                  <label className="field">
+                    <span>{t("Phone number", "ফোন নম্বর")}</span>
+                    <input
+                      name="phone"
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      placeholder="01712 345678"
+                      minLength={7}
+                      maxLength={25}
+                    />
+                  </label>
+                </>
+              ) : (
+                <>
+                  <input type="hidden" name="phone" value={phone} />
+                  <input type="hidden" name="country" value="BD" />
+                  <label className="field">
+                    <span>{t("Six-digit code", "ছয় সংখ্যার কোড")}</span>
+                    <input
+                      name="code"
+                      className="otp-input"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      pattern="[0-9]{6}"
+                      required
+                      minLength={6}
+                      maxLength={6}
+                    />
+                  </label>
+                </>
               )}
-              <Icon name="arrow" size={17} />
-            </button>
+              <button
+                className="button primary full"
+                disabled={busy || !loaderData.configured}
+                name="intent"
+                value={
+                  team
+                    ? step === "2fa"
+                      ? "2fa"
+                      : "credentials"
+                    : step === "otp"
+                      ? "verify-otp"
+                      : "send-otp"
+                }
+              >
+                {t(
+                  busy
+                    ? "Please wait…"
+                    : step === "otp" || step === "2fa"
+                      ? "Verify & continue"
+                      : team
+                        ? "Continue securely"
+                        : "Send verification code",
+                  busy
+                    ? "অপেক্ষা করুন…"
+                    : step === "otp" || step === "2fa"
+                      ? "যাচাই করে এগিয়ে যান"
+                      : team
+                        ? "নিরাপদে এগিয়ে যান"
+                        : "যাচাইয়ের কোড পাঠান",
+                )}
+                <Icon name="arrow" size={17} />
+              </button>
+            </fieldset>
           </Form>
-          <div className="auth-security">
-            <Icon name="lock" size={14} />
-            {t(
-              "Protected sign-in for your Ringdo workspace.",
-              "আপনার রিংডো ওয়ার্কস্পেসের জন্য সুরক্ষিত সাইন ইন।",
-            )}
-          </div>
-          <div className="auth-preview-link">
-            <span>{t("Just taking a look?", "শুধু ঘুরে দেখতে চান?")}</span>
-            <Link to="/?preview=1">
+          {!fleet && (
+            <div className="auth-security">
+              <Icon name="lock" size={14} />
               {t(
-                "Try the interactive preview",
-                "ইন্টার‌্যাক্টিভ প্রিভিউ দেখুন",
+                "Protected sign-in for your Ringdo workspace.",
+                "আপনার রিংডো ওয়ার্কস্পেসের জন্য সুরক্ষিত সাইন ইন।",
               )}
-            </Link>
-          </div>
+            </div>
+          )}
+          {loaderData.previewAvailable && (
+            <div className="auth-preview-link">
+              {!fleet && (
+                <span>{t("Just taking a look?", "শুধু ঘুরে দেখতে চান?")}</span>
+              )}
+              <Link to="/?preview=1">
+                {t(
+                  "Try the interactive preview",
+                  "ইন্টার‌্যাক্টিভ প্রিভিউ দেখুন",
+                )}
+              </Link>
+            </div>
+          )}
         </section>
       </main>
     </div>

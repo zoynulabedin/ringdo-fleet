@@ -8,15 +8,28 @@ import type { PageData } from "../lib/types";
 import { money } from "../lib/domain";
 
 export function SettingsView({ data }: { data: PageData }) {
-  const { t, preview, user, notify, call, refresh } = useWorkspace();
+  const {
+    t,
+    preview,
+    previewName,
+    setPreviewName,
+    user,
+    notify,
+    call,
+    refresh,
+  } = useWorkspace();
   const [name, setName] = useState(
-    user?.name ?? (preview ? "Preview Member" : ""),
+    preview
+      ? previewName || t("Preview member", "প্রিভিউ সদস্য")
+      : typeof data.detail.name === "string"
+        ? data.detail.name
+        : (user?.name ?? ""),
   );
   const [busy, setBusy] = useState(false);
   return (
     <>
       <SectionTitle
-        title={t("Make this workspace yours.", "ওয়ার্কস্পেস হোক আপনার মতো।")}
+        title={t("Account settings", "অ্যাকাউন্ট সেটিংস")}
         subtitle={t(
           "Your profile and personal preferences stay separate from business approvals.",
           "আপনার প্রোফাইল ও ব্যক্তিগত পছন্দ ব্যবসার অনুমোদন থেকে আলাদা থাকে।",
@@ -34,15 +47,20 @@ export function SettingsView({ data }: { data: PageData }) {
               e.preventDefault();
               setBusy(true);
               try {
-                if (preview)
+                if (preview) {
+                  setPreviewName(name.trim());
+                  setName(name.trim());
                   notify(
                     t(
                       "Preview profile updated.",
                       "প্রিভিউ প্রোফাইল বদলানো হয়েছে।",
                     ),
                   );
-                else {
-                  await call("/users/me", "PUT", { name });
+                } else {
+                  const saved = await call("/users/me", "PUT", {
+                    name: name.trim(),
+                  });
+                  if (typeof saved.name === "string") setName(saved.name);
                   refresh();
                   notify(t("Profile saved.", "প্রোফাইল সংরক্ষণ হয়েছে।"));
                 }
@@ -66,7 +84,16 @@ export function SettingsView({ data }: { data: PageData }) {
             <div className="form-grid">
               <label className="field">
                 <span>{t("Country workspace", "দেশের ওয়ার্কস্পেস")}</span>
-                <input value={user?.country_code ?? "BD"} readOnly />
+                <input
+                  value={
+                    preview
+                      ? "BD"
+                      : String(
+                          data.detail.country_code ?? user?.country_code ?? "—",
+                        )
+                  }
+                  readOnly
+                />
               </label>
               <label className="field">
                 <span>{t("Workspace type", "ওয়ার্কস্পেসের ধরন")}</span>
@@ -81,7 +108,12 @@ export function SettingsView({ data }: { data: PageData }) {
             </p>
             <button
               className="button primary"
-              disabled={busy || (!preview && !user)}
+              disabled={
+                busy ||
+                name.trim().length < 2 ||
+                (!preview &&
+                  (!user || (portal.id === "fleet" && !data.connected)))
+              }
             >
               {t(
                 busy
@@ -102,7 +134,7 @@ export function SettingsView({ data }: { data: PageData }) {
           <span className="preference-art">
             <Icon name="settings" size={50} />
           </span>
-          <h2>{t("Comfortably familiar.", "আপনার পছন্দমতো।")}</h2>
+          <h2>{t("Display preferences", "প্রদর্শন পছন্দ")}</h2>
           <p>
             {t(
               "Use the language and appearance controls in the top bar to switch Bengali / English and light / dark views. Preferences are kept on this device.",

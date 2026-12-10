@@ -1,0 +1,48 @@
+.assistance-panel {
+  padding: 1.4rem;
+}
+.assistance-filters,
+.assistance-actions,
+.assistance-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+.assistance-filters {
+  padding-block-end: 1rem;
+}
+.fleet-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block: 1.2rem;
+  border-block-start: 1px solid var(--border);
+}
+.fleet-notification > div {
+  min-width: 0;
+}
+.fleet-notification h3 {
+  margin: 0.35rem 0;
+}
+.fleet-notification p,
+.fleet-case-form > p {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+}
+.assistance-badges {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.fleet-case-form {
+  display: grid;
+  gap: 0.85rem;
+}
+.fleet-support-actions {
+  margin-block-end: 1rem;
+}
+.fleet-notification,
+.fleet-case-form,
+.conversation-panel {
+  overflow-wrap: anywhere;
+}

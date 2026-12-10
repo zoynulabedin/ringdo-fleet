@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Icon } from "./icon";
 export function Badge({
   children,
@@ -50,7 +50,7 @@ export function SectionTitle({
   return (
     <div className="section-heading">
       <div>
-        <h2>{title}</h2>
+        <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}
       </div>
       {action}
@@ -62,13 +62,16 @@ export function Modal({
   children,
   onClose,
   wide = false,
+  dismissible = true,
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
   wide?: boolean;
+  dismissible?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
     const el = ref.current;
     const focus = document.activeElement as HTMLElement | null;
@@ -82,17 +85,21 @@ export function Modal({
     <dialog
       ref={ref}
       className={`modal ${wide ? "modal-wide" : ""}`}
-      onCancel={onClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      onCancel={(event) => {
+        if (dismissible) onClose();
+        else event.preventDefault();
       }}
-      aria-labelledby="modal-title"
+      onClick={(e) => {
+        if (dismissible && e.target === e.currentTarget) onClose();
+      }}
+      aria-labelledby={titleId}
     >
       <div className="modal-header">
-        <h2 id="modal-title">{title}</h2>
+        <h2 id={titleId}>{title}</h2>
         <button
           className="icon-button"
           onClick={onClose}
+          disabled={!dismissible}
           aria-label="Close dialog"
         >
           <Icon name="close" />

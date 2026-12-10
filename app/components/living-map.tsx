@@ -3,6 +3,7 @@ import type { Seller } from "../data/preview";
 import { Icon } from "./icon";
 import { useWorkspace } from "./shell";
 import type { Map as MapInstance } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 export function LivingMap({
   sellers,

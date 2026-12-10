@@ -1,6 +1,7 @@
 import {
   isRouteErrorResponse,
   Links,
+  Link,
   Meta,
   Outlet,
   Scripts,
@@ -9,7 +10,6 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import "maplibre-gl/dist/maplibre-gl.css";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -66,6 +66,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     <main className="pt-16 p-4 container mx-auto">
       <h1>{message}</h1>
       <p>{details}</p>
+      {isRouteErrorResponse(error) && (
+        <Link className="button secondary" to="/">
+          Return to Fleet overview
+        </Link>
+      )}
       {stack && (
         <pre className="w-full p-4 overflow-x-auto">
           <code>{stack}</code>

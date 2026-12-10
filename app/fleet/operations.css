@@ -1,0 +1,219 @@
+.fleet-op-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fleet-op-list li + li,
+.fleet-op-list:first-of-type {
+  border-block-start: 1px solid var(--border);
+}
+.fleet-op-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+  padding: 16px 22px;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  text-align: start;
+}
+button.fleet-op-row:hover,
+button.fleet-op-row:focus-visible {
+  background: var(--surface-soft);
+}
+.fleet-op-icon {
+  display: inline-grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 9px;
+}
+.fleet-op-main {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.fleet-op-main strong,
+.fleet-op-row small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.fleet-op-row small,
+.fleet-op-secondary,
+.fleet-facts dt {
+  color: var(--subtle);
+}
+.fleet-op-secondary {
+  font-size: 12px;
+}
+.fleet-op-panel {
+  padding: 20px 24px;
+  margin-block-end: 18px;
+}
+.fleet-facts {
+  margin: 12px 0 20px;
+}
+.fleet-facts div {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 2fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-block-end: 1px solid var(--border);
+}
+.fleet-facts dd {
+  margin: 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.fleet-op-form h3 {
+  margin-block: 14px;
+}
+.fleet-booking-review {
+  margin-block: 16px;
+  padding-block: 12px;
+  border-block: 1px solid var(--border);
+}
+.fleet-booking-review h3 {
+  margin-block-end: 10px;
+}
+.fleet-review-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 10px 16px;
+}
+.fleet-review-history {
+  list-style: decimal;
+  padding-inline-start: 22px;
+  margin-block: 14px;
+}
+.fleet-review-history li {
+  padding-block: 4px;
+}
+.fleet-review-history small {
+  display: block;
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+}
+.fleet-candidates {
+  margin-block: 12px 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-soft);
+}
+.fleet-candidates summary {
+  cursor: pointer;
+}
+.fleet-candidates p {
+  margin-block: 8px;
+}
+.fleet-candidates button {
+  margin: 4px;
+}
+.fleet-form-error {
+  border-inline-start: 3px solid #b4622b;
+  padding: 8px 12px;
+  margin-block: 10px;
+  color: var(--text);
+  background: var(--surface-soft);
+}
+.fleet-toolbar {
+  align-items: end;
+  flex-wrap: wrap;
+}
+.fleet-toolbar .field {
+  margin: 0;
+}
+.fleet-op-choices {
+  border: 1px solid var(--border);
+  padding: 12px;
+  margin: 0 0 16px;
+}
+.fleet-op-choices label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.fleet-observation-map {
+  --fleet-map-land: #e2eee2;
+  --fleet-map-water: #9dcfd8;
+  --fleet-map-road: #fafbf4;
+  overflow: hidden;
+  position: relative;
+  min-height: 240px;
+  height: clamp(240px, 28vw, 360px);
+  isolation: isolate;
+  border-block: 1px solid var(--border);
+}
+[data-theme="dark"] .fleet-observation-map {
+  --fleet-map-land: #27483c;
+  --fleet-map-water: #306574;
+  --fleet-map-road: #52685b;
+}
+.fleet-observation-map > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.fleet-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 650;
+  box-shadow: 0 2px 7px #123d291f;
+}
+.fleet-map-pin.stale {
+  border-style: dashed;
+  border-color: var(--subtle);
+}
+.fleet-map-caption {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-start: 12px;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--surface);
+}
+@media (max-width: 680px) {
+  .fleet-op-row {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 13px;
+  }
+  .fleet-op-secondary {
+    flex-basis: 100%;
+    order: 2;
+  }
+  .fleet-op-row > svg:last-child {
+    display: none;
+  }
+  .fleet-op-icon {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 32px;
+  }
+  .fleet-op-main {
+    flex-basis: 110px;
+  }
+  .fleet-facts div {
+    grid-template-columns: 1fr 1.45fr;
+  }
+  .fleet-toolbar {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}

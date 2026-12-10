@@ -1,5 +1,5 @@
-import { Link } from "react-router";
-import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router";
+import { useEffect, useRef, useState } from "react";
 import { portal } from "../config";
 import { useWorkspace } from "../components/shell";
 import { Icon } from "../components/icon";
@@ -8,6 +8,8 @@ import { messages as previewMessages } from "../data/preview";
 import { asRecords, initials } from "../lib/domain";
 import type { PageData } from "../lib/types";
 import { ConnectionState, PageIntro, Stats, Status, useRows } from "./common";
+import { FleetCaseForm, useFleetAssistance } from "../fleet/assistance";
+import { caseCategories } from "../fleet/assistance-data";
 
 interface Message {
   id: string;
@@ -16,80 +18,139 @@ interface Message {
   time: string;
   internal?: boolean;
 }
+function ticketMessages(result: unknown, team: boolean): Message[] {
+  return asRecords(result)
+    .filter((message) => team || !message.internal_note)
+    .map((message) => ({
+      id: String(message.id),
+      from: String(message.sender_type ?? "user"),
+      body: String(message.body ?? ""),
+      time:
+        typeof message.created_at === "string"
+          ? new Date(message.created_at).toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            })
+          : "",
+      internal: Boolean(message.internal_note),
+    }));
+}
 export function SupportInbox({ data }: { data: PageData }) {
-  const { t, preview, call, notify, refresh } = useWorkspace();
-  const rows = useRows(data);
-  const [selected, setSelected] = useState(rows[0]?.id ?? "");
+  const { t, language, preview, call, notify, refresh } = useWorkspace();
+  const fleet = portal.id === "fleet";
+  const fleetAssistance = useFleetAssistance();
+  const [params] = useSearchParams();
+  const requestedCase = fleet && preview ? params.get("case") : null;
+  const genericRows = useRows(data);
+  const rows =
+    fleet && preview
+      ? (fleetAssistance?.cases ?? []).map((item) => ({
+          id: item.id,
+          title: item.subject[language],
+          status: item.status,
+          subtitle: caseCategories[item.category][language],
+          category: caseCategories[item.category][language],
+          person: t("Fleet support", "ফ্লিট সহায়তা"),
+          time: "",
+        }))
+      : genericRows;
+  const [selected, setSelected] = useState(requestedCase ?? rows[0]?.id ?? "");
   const [query, setQuery] = useState("");
   const [compose, setCompose] = useState("");
   const [internal, setInternal] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [thread, setThread] = useState<Message[]>([]);
+  const [loadedThread, setLoadedThread] = useState<{
+    id: string;
+    items: Message[];
+  }>({ id: "", items: [] });
+  const [caseForm, setCaseForm] = useState<"urgent" | "standard" | null>(
+    fleet && preview && params.get("action") === "urgent" ? "urgent" : null,
+  );
+  const [createdTicket, setCreatedTicket] = useState("");
   const [access, setAccess] = useState(false);
   const [purpose, setPurpose] = useState("");
   const team = portal.id === "team";
   const current = rows.find((r) => r.id === selected);
+  const activeSelection = useRef<symbol | null>(null);
   const prefix = team ? "/admin/support/tickets" : "/support/tickets";
+  const sampleCase =
+    fleet && preview
+      ? fleetAssistance?.cases.find((item) => item.id === selected)
+      : undefined;
+  const thread = sampleCase
+    ? sampleCase.messages.map((message, index): Message => ({
+        id: sampleCase.id + "-" + index,
+        from: message.from,
+        body: message.body[language],
+        time: "",
+      }))
+    : loadedThread.id === selected
+      ? loadedThread.items
+      : [];
   useEffect(() => {
-    if (!selected && rows.length) setSelected(rows[0].id);
-  }, [rows, selected]);
+    if (createdTicket && rows.some((row) => row.id === createdTicket)) {
+      setSelected(createdTicket);
+      setCreatedTicket("");
+    } else if (
+      !requestedCase &&
+      !rows.some((row) => row.id === selected) &&
+      rows.length
+    ) {
+      setSelected(rows[0].id);
+    }
+  }, [rows, selected, createdTicket, requestedCase]);
   useEffect(() => {
-    let active = true;
+    const caseId = current?.id;
+    const selection = Symbol();
+    activeSelection.current = selection;
     setCompose("");
     setError("");
-    setThread([]);
-    if (!current) return;
+    if (!caseId) return;
     if (preview) {
-      setThread(previewMessages);
+      if (!fleet) setLoadedThread({ id: caseId, items: previewMessages });
       return;
     }
     setBusy(true);
-    void call(`${prefix}/${current.id}/messages`)
+    void call(`${prefix}/${caseId}/messages`)
       .then((result) => {
-        if (!active) return;
-        setThread(
-          asRecords(result).map((m) => ({
-            id: String(m.id),
-            from: String(m.sender_type ?? "user"),
-            body: String(m.body ?? ""),
-            time:
-              typeof m.created_at === "string"
-                ? new Date(m.created_at).toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })
-                : "",
-            internal: Boolean(m.internal_note),
-          })),
-        );
+        if (activeSelection.current !== selection) return;
+        setLoadedThread({ id: caseId, items: ticketMessages(result, team) });
       })
       .catch((e) => {
-        if (active) setError((e as Error).message);
+        if (activeSelection.current === selection)
+          setError((e as Error).message);
       })
       .finally(() => {
-        if (active) setBusy(false);
+        if (activeSelection.current === selection) setBusy(false);
       });
     return () => {
-      active = false;
+      activeSelection.current = null;
     };
-  }, [selected, preview]);
+  }, [current?.id, preview]);
   const send = async () => {
     if (!current || compose.trim().length < 1) return;
+    const selection = activeSelection.current;
     setBusy(true);
     setError("");
     try {
       if (preview) {
-        setThread((m) => [
-          ...m,
-          {
-            id: crypto.randomUUID(),
-            from: "agent",
-            body: compose.trim(),
-            time: "Preview",
-            internal,
-          },
-        ]);
+        if (fleet && fleetAssistance)
+          fleetAssistance.reply(current.id, compose.trim());
+        else
+          setLoadedThread((previous) => ({
+            id: current.id,
+            items: [
+              ...(previous.id === current.id ? previous.items : []),
+              {
+                id: crypto.randomUUID(),
+                from: team ? "agent" : "user",
+                body: compose.trim(),
+                time: "Preview",
+                internal,
+              },
+            ],
+          }));
         notify(
           t(
             "Preview message added. Nothing was sent to a real person.",
@@ -101,23 +162,21 @@ export function SupportInbox({ data }: { data: PageData }) {
           body: compose.trim(),
           internal_note: team && internal,
         });
+        if (activeSelection.current !== selection) return;
+        setCompose("");
         const result = await call(`${prefix}/${current.id}/messages`);
-        setThread(
-          asRecords(result).map((m) => ({
-            id: String(m.id),
-            from: String(m.sender_type ?? "user"),
-            body: String(m.body ?? ""),
-            time: String(m.created_at ?? ""),
-            internal: Boolean(m.internal_note),
-          })),
-        );
+        if (activeSelection.current !== selection) return;
+        setLoadedThread({
+          id: current.id,
+          items: ticketMessages(result, team),
+        });
         refresh();
       }
       setCompose("");
     } catch (e) {
-      setError((e as Error).message);
+      if (activeSelection.current === selection) setError((e as Error).message);
     } finally {
-      setBusy(false);
+      if (activeSelection.current === selection) setBusy(false);
     }
   };
   const aiDraft = async () => {
@@ -148,25 +207,84 @@ export function SupportInbox({ data }: { data: PageData }) {
       setBusy(false);
     }
   };
+  const matchingRows = rows.filter((row) =>
+    [row.title, row.person, row.id]
+      .join(" ")
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  );
   return (
     <>
       <SectionTitle
-        title={t(
-          team
-            ? "Every conversation is a chance to help."
-            : "A conversation makes things easier.",
-          team ? "প্রতিটি কথোপকথন সহায়তার সুযোগ।" : "কথা বললেই অনেকটা সহজ হয়।",
-        )}
-        subtitle={t(
-          team
-            ? "Case-focused support with a human touch."
-            : "Keep your questions and support conversations together.",
-          team
-            ? "নির্দিষ্ট কেসের তথ্য নিয়ে আন্তরিক সহায়তা।"
-            : "আপনার প্রশ্ন ও সহায়তার কথোপকথন একসঙ্গে রাখুন।",
-        )}
+        title={
+          fleet
+            ? preview
+              ? t("Fleet support cases", "ফ্লিট সহায়তার কেস")
+              : t("Personal support", "ব্যক্তিগত সহায়তা")
+            : t(
+                team
+                  ? "Every conversation is a chance to help."
+                  : "A conversation makes things easier.",
+                team
+                  ? "প্রতিটি কথোপকথন সহায়তার সুযোগ।"
+                  : "কথা বললেই অনেকটা সহজ হয়।",
+              )
+        }
+        subtitle={
+          fleet
+            ? preview
+              ? t(
+                  "Review cases across this sample company.",
+                  "নমুনা প্রতিষ্ঠানের কেসগুলো দেখুন।",
+                )
+              : t(
+                  "Read your own support tickets and reply to the human support team.",
+                  "আপনার ব্যক্তিগত টিকিট দেখুন এবং সহায়তা প্রতিনিধিকে উত্তর দিন।",
+                )
+            : t(
+                team
+                  ? "Case-focused support with a human touch."
+                  : "Keep your questions and support conversations together.",
+                team
+                  ? "নির্দিষ্ট কেসের তথ্য নিয়ে আন্তরিক সহায়তা।"
+                  : "আপনার প্রশ্ন ও সহায়তার কথোপকথন একসঙ্গে রাখুন।",
+              )
+        }
       />
       <ConnectionState data={data} />
+      {fleet && (preview || data.connected) && (
+        <div className="assistance-actions fleet-support-actions">
+          <button
+            className="button primary"
+            onClick={() => setCaseForm("standard")}
+          >
+            <Icon name="plus" size={16} />
+            {preview
+              ? t("Open sample case", "নমুনা কেস খুলুন")
+              : t("Open personal ticket", "ব্যক্তিগত টিকিট খুলুন")}
+          </button>
+          <button
+            className="button secondary"
+            onClick={() => setCaseForm("urgent")}
+          >
+            <Icon name="shield" size={16} />
+            {preview
+              ? t("Urgent human review", "জরুরি মানব পর্যালোচনা")
+              : t(
+                  "Contact safety support",
+                  "নিরাপত্তা প্রতিনিধির সাথে যোগাযোগ",
+                )}
+          </button>
+        </div>
+      )}
+      {fleet && !preview && (
+        <p className="form-note">
+          {t(
+            "For immediate danger, contact local emergency services directly. Personal support tickets are handled asynchronously.",
+            "তাৎক্ষণিক বিপদে সরাসরি স্থানীয় জরুরি সেবায় যোগাযোগ করুন। ব্যক্তিগত টিকিটের উত্তর পরে আসতে পারে।",
+          )}
+        </p>
+      )}
       <div className={`inbox-layout ${team ? "inbox-with-context" : ""}`}>
         <section className="inbox-list panel">
           <div className="inbox-list-header">
@@ -183,37 +301,41 @@ export function SupportInbox({ data }: { data: PageData }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("Search conversations…", "কথোপকথন খুঁজুন…")}
-                aria-label="Search conversations"
+                aria-label={t("Search conversations", "কথোপকথন খুঁজুন")}
               />
             </label>
           </div>
           <div className="inbox-threads">
-            {rows
-              .filter((r) =>
-                (r.title + " " + r.person)
-                  .toLowerCase()
-                  .includes(query.toLowerCase()),
-              )
-              .map((r) => (
-                <button
-                  className={`thread-preview ${selected === r.id ? "selected" : ""}`}
-                  onClick={() => setSelected(r.id)}
-                  key={r.id}
-                >
-                  <span className="avatar">{initials(r.person)}</span>
+            {matchingRows.map((r) => (
+              <button
+                className={`thread-preview ${selected === r.id ? "selected" : ""}`}
+                onClick={() => setSelected(r.id)}
+                key={r.id}
+              >
+                <span className="avatar">{initials(r.person)}</span>
+                <span>
                   <span>
-                    <span>
-                      <strong>{r.person}</strong>
-                      <small>{r.time}</small>
-                    </span>
-                    <b>{r.title}</b>
-                    <span>
-                      <small>{r.id.slice(0, 10)}</small>
-                      <Status status={r.status} />
-                    </span>
+                    <strong>{r.person}</strong>
+                    <small>{r.time}</small>
                   </span>
-                </button>
-              ))}
+                  <b>{r.title}</b>
+                  <span>
+                    <small>{r.id.slice(0, 10)}</small>
+                    <Status status={r.status} />
+                  </span>
+                </span>
+              </button>
+            ))}
+            {!!rows.length && !matchingRows.length && (
+              <Empty
+                icon="search"
+                title={t("No matching cases", "কোনো কেস পাওয়া যায়নি")}
+                description={t(
+                  "Try a case ID or a different subject.",
+                  "কেস নম্বর বা অন্য বিষয় দিয়ে খুঁজুন।",
+                )}
+              />
+            )}
             {rows.length === 0 && (
               <Empty
                 icon="message"
@@ -308,6 +430,17 @@ export function SupportInbox({ data }: { data: PageData }) {
                 )}
               </div>
               <div className="composer">
+                {sampleCase?.status === "resolved" && (
+                  <button
+                    className="button secondary"
+                    onClick={() => fleetAssistance?.appeal(sampleCase.id)}
+                  >
+                    {t(
+                      "Request sample decision review",
+                      "নমুনা সিদ্ধান্ত পুনর্বিবেচনার অনুরোধ",
+                    )}
+                  </button>
+                )}
                 {error && (
                   <div className="notice error" role="alert">
                     {error}
@@ -343,6 +476,7 @@ export function SupportInbox({ data }: { data: PageData }) {
                   }}
                 >
                   <textarea
+                    disabled={busy || current.status === "closed"}
                     value={compose}
                     onChange={(e) => setCompose(e.target.value)}
                     placeholder={t(
@@ -354,7 +488,9 @@ export function SupportInbox({ data }: { data: PageData }) {
                   />
                   <button
                     className="button primary"
-                    disabled={busy || !compose.trim()}
+                    disabled={
+                      busy || !compose.trim() || current.status === "closed"
+                    }
                   >
                     <Icon name="send" size={17} />
                     {t(
@@ -468,6 +604,33 @@ export function SupportInbox({ data }: { data: PageData }) {
           </aside>
         )}
       </div>
+      {caseForm && (
+        <FleetCaseForm
+          urgent={caseForm === "urgent"}
+          onClose={() => setCaseForm(null)}
+          onCreated={(id) => {
+            setQuery("");
+            setCaseForm(null);
+            if (preview) {
+              setSelected(id);
+              notify(
+                t(
+                  "Case saved in this preview.",
+                  "কেসটি এই প্রিভিউতে সংরক্ষণ হয়েছে।",
+                ),
+              );
+            } else {
+              setCreatedTicket(id);
+              refresh();
+              notify(
+                t("Personal ticket received", "ব্যক্তিগত টিকিট গৃহীত") +
+                  " · " +
+                  id,
+              );
+            }
+          }}
+        />
+      )}
       {access && (
         <Modal
           title={t("Case-scoped access", "নির্দিষ্ট কেসে প্রবেশাধিকার")}

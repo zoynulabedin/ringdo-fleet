@@ -37,7 +37,7 @@ export function PageIntro({
   );
 }
 export function ConnectionState({ data }: { data: PageData }) {
-  const { t, user, configured, href, refresh } = useWorkspace();
+  const { t, user, configured, previewAvailable, refresh } = useWorkspace();
   if (data.preview) return null;
   if (data.error)
     return (
@@ -57,24 +57,36 @@ export function ConnectionState({ data }: { data: PageData }) {
         </span>
         <div>
           <h3>
-            {t(
-              "Your next good day starts here.",
-              "সুন্দর একটি দিন এখান থেকেই শুরু হোক।",
-            )}
+            {portal.id === "fleet"
+              ? t(
+                  "Sign in to your Ringdo account",
+                  "আপনার রিংডো অ্যাকাউন্টে সাইন ইন করুন",
+                )
+              : t(
+                  "Your next good day starts here.",
+                  "সুন্দর একটি দিন এখান থেকেই শুরু হোক।",
+                )}
           </h3>
           <p>
-            {t(
-              "Sign in to see your own workspace, or take a look around with sample data.",
-              "আপনার ওয়ার্কস্পেস দেখতে সাইন ইন করুন, অথবা নমুনা তথ্য দিয়ে ঘুরে দেখুন।",
-            )}
+            {portal.id === "fleet"
+              ? t(
+                  "View your profile and personal support tickets.",
+                  "আপনার প্রোফাইল ও ব্যক্তিগত সহায়তার টিকিট দেখুন।",
+                )
+              : t(
+                  "Sign in to see your own workspace.",
+                  "আপনার ওয়ার্কস্পেস দেখতে সাইন ইন করুন।",
+                )}
           </p>
         </div>
         <Link className="button primary" to="/login">
           {t("Sign in", "সাইন ইন")}
         </Link>
-        <Link className="button secondary" to="/?preview=1">
-          {t("View preview", "প্রিভিউ দেখুন")}
-        </Link>
+        {previewAvailable && (
+          <Link className="button secondary" to="/?preview=1">
+            {t("View preview", "প্রিভিউ দেখুন")}
+          </Link>
+        )}
       </div>
     );
   if (data.pending)

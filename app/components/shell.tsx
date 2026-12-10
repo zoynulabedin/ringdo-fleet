@@ -27,16 +27,22 @@ import {
 import { initials, unwrap } from "../lib/domain";
 import { Icon } from "./icon";
 import { Badge, Modal, Empty } from "./ui";
+import { previewHref, previewScope } from "../fleet/navigation";
 
 export interface WorkspaceData {
   user: PortalUser | null;
   configured: boolean;
   preview: boolean;
+  previewAvailable: boolean;
   mapStyle: string;
   portalId: string;
 }
 interface Context {
+  previewName: string;
+  setPreviewName: (name: string) => void;
   language: Language;
+  setLanguage: (language: Language) => void;
+  previewAvailable: boolean;
   t: (en: string, bn: string) => string;
   preview: boolean;
   user: PortalUser | null;
@@ -62,7 +68,15 @@ export function useWorkspace() {
   if (!value) throw new Error("Workspace provider missing");
   return value;
 }
-export function WorkspaceShell({ data }: { data: WorkspaceData }) {
+export function WorkspaceShell({
+  data,
+  children,
+}: {
+  data: WorkspaceData;
+  children?: ReactNode;
+}) {
+  const genericPreview = data.preview && portal.id !== "fleet";
+  const [previewName, setPreviewName] = useState("");
   const [language, setLanguage] = useState<Language>(
     data.user?.language === "bn" ? "bn" : "en",
   );
@@ -71,30 +85,34 @@ export function WorkspaceShell({ data }: { data: WorkspaceData }) {
   const [toast, setToast] = useState("");
   const [notifications, setNotifications] = useState(false);
   const [rows, setRows] = useState<RecordItem[]>(
-    data.preview ? samples[portal.id] : [],
+    genericPreview ? samples[portal.id] : [],
   );
   const [products, setProducts] = useState<Product[]>(
-    data.preview
+    genericPreview
       ? portal.id === "professional"
         ? offers
         : sampleProducts
       : [],
   );
   const [params] = useSearchParams();
+  const scope =
+    portal.id === "fleet" && data.preview ? previewScope(params) : null;
   const revalidator = useRevalidator();
   const t = (en: string, bn: string) => (language === "bn" ? bn : en);
   useEffect(() => {
     try {
       const l = localStorage.getItem("ringdo-language");
       if (l === "bn" || l === "en") setLanguage(l);
-      setDark(localStorage.getItem("ringdo-appearance") === "dark");
+      if (portal.id !== "fleet")
+        setDark(localStorage.getItem("ringdo-appearance") === "dark");
     } catch {}
   }, []);
   useEffect(() => {
     document.documentElement.lang = language;
     try {
       localStorage.setItem("ringdo-language", language);
-      localStorage.setItem("ringdo-appearance", dark ? "dark" : "light");
+      if (portal.id !== "fleet")
+        localStorage.setItem("ringdo-appearance", dark ? "dark" : "light");
     } catch {}
   }, [language, dark]);
   useEffect(() => {
@@ -103,18 +121,24 @@ export function WorkspaceShell({ data }: { data: WorkspaceData }) {
     return () => clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
-    setRows(data.preview ? samples[portal.id] : []);
+    setRows(genericPreview ? samples[portal.id] : []);
     setProducts(
-      data.preview
+      genericPreview
         ? portal.id === "professional"
           ? offers
           : sampleProducts
         : [],
     );
-  }, [data.preview]);
+  }, [genericPreview]);
   const href = (path: string) =>
-    path +
-    (data.preview ? (path.includes("?") ? "&preview=1" : "?preview=1") : "");
+    scope
+      ? previewHref(path, scope)
+      : path +
+        (data.preview
+          ? path.includes("?")
+            ? "&preview=1"
+            : "?preview=1"
+          : "");
   const call = async (
     path: string,
     method = "GET",
@@ -123,6 +147,13 @@ export function WorkspaceShell({ data }: { data: WorkspaceData }) {
   ) => {
     if (data.preview)
       throw new Error("Preview actions cannot contact the live service.");
+    if (typeof navigator !== "undefined" && navigator.onLine === false)
+      throw new Error(
+        t(
+          "Reconnect to access your account.",
+          "অ্যাকাউন্ট ব্যবহার করতে আবার সংযুক্ত হোন।",
+        ),
+      );
     const response = await fetch("/api/backend" + path, {
       method,
       headers: {
@@ -136,7 +167,11 @@ export function WorkspaceShell({ data }: { data: WorkspaceData }) {
     return unwrap<Record<string, unknown>>(result);
   };
   const value: Context = {
+    previewName,
+    setPreviewName,
     language,
+    setLanguage,
+    previewAvailable: data.previewAvailable,
     t,
     preview: data.preview,
     user: data.user,
@@ -151,6 +186,25 @@ export function WorkspaceShell({ data }: { data: WorkspaceData }) {
     call,
     refresh: () => revalidator.revalidate(),
   };
+  if (children)
+    return (
+      <WorkspaceContext.Provider value={value}>
+        {children}
+        {toast && (
+          <div className="toast" role="status">
+            <Icon name="check-circle" />
+            <span>{toast}</span>
+            <button
+              className="icon-button"
+              onClick={() => setToast("")}
+              aria-label={t("Dismiss message", "বার্তা বন্ধ করুন")}
+            >
+              <Icon name="close" size={16} />
+            </button>
+          </div>
+        )}
+      </WorkspaceContext.Provider>
+    );
   return (
     <WorkspaceContext.Provider value={value}>
       <div

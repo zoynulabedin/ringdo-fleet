@@ -1,3 +1,4 @@
+import { fleetNav } from "./fleet/navigation";
 export type PortalId =
   | "customer"
   | "merchant"
@@ -144,18 +145,10 @@ export const portals: Record<PortalId, Portal> = {
       "গাড়ির খবর রাখুন, দল সমন্বয় করুন, পরের কাজ পরিকল্পনা করুন।",
     ),
     icon: "truck",
-    accent: "#5176bb",
+    accent: "#006B55",
     roles: ["fleet_owner", "fleet_manager", "fleet_dispatcher"],
     primary: label("Plan assignment", "কাজ বরাদ্দ করুন"),
-    nav: [
-      n("home", "Operations", "কার্যক্রম", "grid"),
-      n("dispatch", "Dispatch board", "ডিসপ্যাচ বোর্ড", "route"),
-      n("vehicles", "Vehicles", "গাড়ি", "truck"),
-      n("drivers", "Drivers & team", "ড্রাইভার ও দল", "users"),
-      n("maintenance", "Maintenance", "রক্ষণাবেক্ষণ", "tool"),
-      n("reports", "Reports", "প্রতিবেদন", "chart"),
-      n("settings", "Fleet settings", "ফ্লিট সেটিংস", "settings"),
-    ],
+    nav: fleetNav,
   },
   team: {
     id: "team",
